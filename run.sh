@@ -6,6 +6,9 @@ elif [ "$(basename "$PWD")" != "devops-pg5" ]; then
   [ -d devops-pg5 ] || git clone https://github.com/Pranav-Hathwar/devops-pg5.git
   cd devops-pg5
 fi
+docker compose version >/dev/null 2>&1 || { sudo apt-get update; sudo apt-get install -y docker-compose-plugin; }
+docker --version
+docker compose version
 docker compose up -d --build
 docker compose ps
 echo "Waiting for Jenkins to start"
@@ -20,5 +23,6 @@ if docker exec jenkins-ci test -f /var/jenkins_home/secrets/initialAdminPassword
   echo "Initial admin password:"
   docker exec jenkins-ci cat /var/jenkins_home/secrets/initialAdminPassword
 fi
+docker images
 echo "Stop it with: docker rm -f jenkins-ci"
 )
